@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import CanvasBoundary from './three/CanvasBoundary';
 import { products, money } from '@/lib/products';
 
 const BagViewer = dynamic(() => import('./three/BagViewer'), { ssr: false });
@@ -24,7 +25,15 @@ export default function Collection() {
       </div>
 
       <div className="am-bags">
-        <BagViewer products={products.slice(0, 3)} className="am-bags-canvas" />
+        <CanvasBoundary fallback={<div className="am-bags-canvas am-bag-fallback">{products.slice(0, 3).map((p) => (
+          <figure key={p.slug}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.image} alt={`${p.name} bag`} />
+            <figcaption>{p.name}</figcaption>
+          </figure>
+        ))}</div>}>
+          <BagViewer products={products.slice(0, 3)} className="am-bags-canvas" />
+        </CanvasBoundary>
       </div>
 
       <div className="am-product-grid">

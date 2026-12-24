@@ -359,3 +359,98 @@ img { max-width: 100%; display: block; }
   .am-strip-row img { height: 220px; }
   .am-figures { grid-template-columns: 1fr; }
 }
+
+/* ---------- editorial hero (photo-led) ---------- */
+.am-hero2 {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  background:
+    radial-gradient(120% 100% at 10% 30%, #ecd6b8 0%, #e2c6a4 44%, #d3b18b 100%);
+  overflow: hidden;
+}
+.am-hero2-photo { position: relative; overflow: hidden; }
+.am-hero2-photo-inner {
+  position: absolute; inset: -8% 0 -8% 0;
+  will-change: transform;
+  animation: am-drift 26s ease-in-out infinite alternate;
+}
+.am-hero2-photo-inner picture, .am-hero2-photo-inner img { width: 100%; height: 100%; display: block; }
+.am-hero2-photo-inner img { object-fit: cover; object-position: 50% 46%; }
+@keyframes am-drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.075); }
+}
+.am-hero2-veil {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, #e2c6a4 0%, rgba(226,198,164,.92) 4%, rgba(226,198,164,.35) 13%, rgba(226,198,164,0) 30%),
+    linear-gradient(180deg, rgba(250,245,236,.5) 0%, rgba(250,245,236,0) 16%),
+    linear-gradient(0deg, rgba(42,26,14,.22) 0%, rgba(42,26,14,0) 26%);
+}
+.am-hero2-caption {
+  position: absolute; right: clamp(16px, 2.4vw, 34px); bottom: clamp(18px, 3vh, 34px);
+  margin: 0; display: grid; gap: 6px; text-align: right;
+  font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,250,242,.9);
+  text-shadow: 0 1px 12px rgba(40,25,12,.45);
+}
+.am-hero2-copy {
+  position: relative; z-index: 2;
+  padding: clamp(120px, 16vh, 190px) clamp(24px, 5vw, 84px) clamp(90px, 14vh, 140px);
+  display: flex; flex-direction: column; justify-content: center;
+  max-width: 680px;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 820px) {
+  .am-hero2 { grid-template-columns: 1fr; grid-template-rows: 56svh auto; }
+  .am-hero2-photo { order: 0; }
+  .am-hero2-veil {
+    background:
+      linear-gradient(180deg, rgba(250,245,236,.45) 0%, rgba(250,245,236,0) 18%),
+      linear-gradient(0deg, #ecd6b8 0%, rgba(236,214,184,.65) 8%, rgba(236,214,184,0) 34%);
+  }
+  .am-hero2-copy { order: 1; padding: 34px 22px 64px; max-width: none; }
+  .am-hero2-caption { display: none; }
+}
+
+/* webgl fallback */
+.am-bag-fallback { display: flex; align-items: center; justify-content: center; gap: 14px; height: 100%; padding: 18px; }
+.am-bag-fallback figure { margin: 0; flex: 1; max-width: 240px; }
+.am-bag-fallback img { width: 100%; height: 100%; max-height: 320px; object-fit: cover; border-radius: 12px; }
+.am-bag-fallback figcaption { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #7b7066; margin-top: 8px; text-align: center; }
+
+/* hero refinement: type left, photo right */
+.am-hero2 { grid-template-columns: 52% 48%; }
+.am-hero2-copy { max-width: none; justify-content: center; padding-bottom: clamp(70px, 10vh, 120px); }
+.am-scroll-inline { position: static; margin-top: clamp(40px, 8vh, 90px); color: #4d3626; }
+.am-hero2-photo { order: 2; }
+.am-hero2-veil {
+  background:
+    linear-gradient(270deg, rgba(226,198,164,0) 0%, rgba(226,198,164,0) 62%, rgba(226,198,164,.55) 88%, #e2c6a4 100%),
+    linear-gradient(180deg, rgba(250,245,236,.42) 0%, rgba(250,245,236,0) 15%),
+    linear-gradient(0deg, rgba(42,26,14,.20) 0%, rgba(42,26,14,0) 26%);
+}
+@media (max-width: 820px) {
+  .am-hero2 { grid-template-columns: 1fr; }
+  .am-hero2-copy { order: 1; padding: 34px 22px 56px; }
+  .am-hero2-photo { order: 0; }
+  .am-hero2-veil {
+    background:
+      linear-gradient(180deg, rgba(250,245,236,.42) 0%, rgba(250,245,236,0) 16%),
+      linear-gradient(0deg, #ecd6b8 0%, rgba(236,214,184,.7) 6%, rgba(236,214,184,0) 30%);
+  }
+  .am-scroll-inline { display: none; }
+}
+
+/* keep the nav on the type panel so links never sit on the photo */
+.am-hero2 .am-nav { right: 48%; }
+@media (max-width: 820px) {
+  .am-hero2 .am-nav { right: 0; }
+}
+
+.am-hero2 .am-nav-link, .am-hero2 .am-nav-cta, .am-hero2 .am-nav-bag { white-space: nowrap; }
+.am-hero2 .am-nav-links { gap: clamp(10px, 1.5vw, 22px); margin-right: clamp(10px, 2vw, 30px); }
+.am-hero2 .am-nav-link { font-size: 12.5px; }
+.am-hero2 .am-nav-cta { padding: 10px 15px 10px 17px; font-size: 12.5px; }

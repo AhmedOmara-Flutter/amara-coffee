@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, RoundedBox } from '@react-three/drei';
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { Product } from '@/lib/products';
 
@@ -119,8 +119,33 @@ function Scene({ products, drag }: { products: Product[]; drag: React.MutableRef
   );
 }
 
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
 export default function BagViewer({ products, className = '' }: { products: Product[]; className?: string }) {
   const drag = useRef({ rot: -0.1, vel: 0, down: false, x: 0 });
+  const [gl, setGl] = useState<boolean | null>(null);
+  useEffect(() => setGl(hasWebGL()), []);
+  if (gl === false) {
+    return (
+      <div className={`${className} am-bag-fallback`}>
+        {products.map((p) => (
+          <figure key={p.slug}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.image} alt={`${p.name} bag`} />
+            <figcaption>{p.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    );
+  }
+  if (gl === null) return <div className={className} />;
   return (
     <div
       className={className}

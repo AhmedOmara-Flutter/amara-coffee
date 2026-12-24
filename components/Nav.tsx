@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCart } from './commerce/CartContext';
@@ -24,31 +25,76 @@ export function BeanMark({ className = 'am-nav-mark' }: { className?: string }) 
 export default function Nav({ tone = 'sand' }: { tone?: 'sand' | 'light' }) {
   const pathname = usePathname() || '/';
   const cart = useCart();
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   return (
-    <nav className={`am-nav ${tone === 'light' ? 'am-nav-light' : ''}`}>
-      <Link href="/" aria-label="AMARA home">
-        <BeanMark />
-      </Link>
-      <div className="am-nav-links">
-        {links.map((l) => (
-          <Link key={l.href} href={l.href} className="am-nav-link" data-active={isActive(l.href)}>
-            {l.label}
+    <>
+      <nav className={`am-nav ${tone === 'light' ? 'am-nav-light' : ''}`} data-menu={open}>
+        <Link href="/" aria-label="AMARA home" className="am-nav-logo">
+          <BeanMark />
+        </Link>
+
+        <div className="am-nav-links">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="am-nav-link" data-active={isActive(l.href)}>
+              {l.label}
+            </Link>
+          ))}
+        </div>
+
+        <Link href="/cart" className="am-nav-bag" aria-label={`Bag, ${cart.count} items`}>
+          Bag
+          {cart.count > 0 && <span className="am-nav-count">{cart.count}</span>}
+        </Link>
+
+        <Link href="/products" className="am-nav-cta">
+          Order Now
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </Link>
+
+        <button
+          type="button"
+          className="am-nav-toggle"
+          aria-expanded={open}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span data-open={open} />
+          <span data-open={open} />
+        </button>
+      </nav>
+
+      <div className="am-nav-sheet" data-open={open} aria-hidden={!open}>
+        <div className="am-nav-sheet-links">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
+              {l.label}
+            </Link>
+          ))}
+          <Link href="/cart" onClick={() => setOpen(false)}>
+            Bag{cart.count > 0 ? ` (${cart.count})` : ''}
           </Link>
-        ))}
+        </div>
+        <Link href="/products" className="am-cta am-nav-sheet-cta" onClick={() => setOpen(false)}>
+          Order Now
+        </Link>
+        <p className="am-nav-sheet-foot">AMARA Coffee Roasters — Tanta, Egypt</p>
       </div>
-      <Link href="/cart" className="am-nav-bag" aria-label="Your bag">
-        Bag
-        <span className="am-nav-count" data-empty={cart.count === 0}>{cart.count}</span>
-      </Link>
-      <Link href="/products" className="am-nav-cta">
-        Order Now
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </Link>
-    </nav>
+    </>
   );
 }

@@ -117,14 +117,14 @@ function Glass() {
       <meshPhysicalMaterial
         color="#d8eef2"
         transparent
-        opacity={0.1}
+        opacity={0.16}
         roughness={0.02}
         ior={1.5}
         metalness={0}
-        clearcoat={0.12}
+        clearcoat={0.22}
         clearcoatRoughness={0.04}
-        envMapIntensity={0.22}
-        specularIntensity={0.7}
+        envMapIntensity={0.35}
+        specularIntensity={0.8}
         side={THREE.FrontSide}
         depthWrite={false}
       />
@@ -155,13 +155,7 @@ function Coffee({ level = 0.5 }: { level?: number }) {
     <group>
       <mesh position={[0, level / 2 + 0.02, 0]} castShadow>
         <cylinderGeometry args={[0.474, 0.44, level, 96]} />
-        <meshPhysicalMaterial
-          color="#2a0d05"
-          roughness={0.95}
-          metalness={0}
-          clearcoat={0}
-          envMapIntensity={0.02}
-        />
+        <meshBasicMaterial color="#170803" toneMapped={false} />
       </mesh>
       <mesh geometry={surface} position={[0, level + 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <meshPhysicalMaterial
